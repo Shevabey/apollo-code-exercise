@@ -1,0 +1,266 @@
+import React, { useState, useEffect } from 'react';
+import { 
+  Rocket, Moon, Sun, Code2, Zap, Layout, Palette, 
+  Check, Trophy, Play, Star, Sparkles, 
+  Satellite, Atom, Cpu, Globe
+} from 'lucide-react';
+
+const App = () => {
+  // Based on your provided snippet, background is naturally dark (#020617)
+  const [isDarkMode, setIsDarkMode] = useState(true);
+
+  // Injecting the Apollo Junior Theme Variables
+  useEffect(() => {
+    const style = document.createElement('style');
+    style.innerHTML = `
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap');
+      
+      :root {
+        --primary: #0d9488;
+        --primary-light: #2dd4bf;
+        --secondary: #f1f5f9;
+        --secondary-fg: #0f172a;
+        --background: #020617;
+        --surface: #0f172a;
+        --muted: #1e293b;
+        --border: #334155;
+        --foreground: #f8fafc;
+      }
+
+      body {
+        font-family: 'Inter', sans-serif;
+        background-color: var(--background);
+        color: var(--foreground);
+        margin: 0;
+      }
+
+      .apollo-card {
+        background-color: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 1rem;
+      }
+
+      .apollo-btn-primary {
+        background-color: var(--primary);
+        color: white;
+        transition: all 0.2s;
+      }
+
+      .apollo-btn-primary:hover {
+        background-color: var(--primary-light);
+        box-shadow: 0 0 15px rgba(13, 148, 136, 0.4);
+      }
+
+      /* Scrollbar Customization as per your request */
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #0f172a; 
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #334155; 
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #475569; 
+      }
+    `;
+    document.head.appendChild(style);
+    return () => document.head.removeChild(style);
+  }, []);
+
+  return (
+    <div className="min-h-screen bg-[#020617] text-[#f8fafc] p-4 md:p-8 selection:bg-teal-500/30">
+      
+      {/* Navigation / Header */}
+      <header className="max-w-6xl mx-auto flex justify-between items-center mb-12 py-4 border-b border-[#334155]">
+        <div className="flex items-center gap-3">
+          <div className="bg-[#0d9488] p-2 rounded-lg shadow-[0_0_20px_rgba(13,148,136,0.5)]">
+            <Rocket className="text-white" size={24} />
+          </div>
+          <h1 className="text-xl font-black tracking-tighter uppercase">
+            Apollo <span className="text-[#2dd4bf]">Junior</span>
+          </h1>
+        </div>
+        <nav className="hidden md:flex gap-6 text-sm font-medium opacity-60">
+          <a href="#" className="hover:text-[#2dd4bf] transition-colors">Mission</a>
+          <a href="#" className="hover:text-[#2dd4bf] transition-colors">Lab</a>
+          <a href="#" className="hover:text-[#2dd4bf] transition-colors">Academy</a>
+        </nav>
+        <button className="p-2 rounded-full hover:bg-[#1e293b] border border-[#334155] transition-colors">
+          <Sun size={18} className="text-[#2dd4bf]" />
+        </button>
+      </header>
+
+      <main className="max-w-6xl mx-auto space-y-12">
+        
+        {/* Section 1: Palette Visualization */}
+        <section>
+          <div className="flex items-center gap-2 mb-6">
+            <Palette className="text-[#2dd4bf]" size={20} />
+            <h2 className="text-xs font-bold uppercase tracking-[0.3em] opacity-50">System Palette</h2>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+            <div className="space-y-2">
+              <div className="h-20 rounded-xl bg-[#0d9488] border border-white/10 shadow-inner"></div>
+              <p className="text-[10px] font-bold text-center opacity-60">PRIMARY (#0d9488)</p>
+            </div>
+            <div className="space-y-2">
+              <div className="h-20 rounded-xl bg-[#2dd4bf] border border-white/10 shadow-inner"></div>
+              <p className="text-[10px] font-bold text-center opacity-60">LIGHT (#2dd4bf)</p>
+            </div>
+            <div className="space-y-2">
+              <div className="h-20 rounded-xl bg-[#020617] border border-[#334155] shadow-inner"></div>
+              <p className="text-[10px] font-bold text-center opacity-60">BG (#020617)</p>
+            </div>
+            <div className="space-y-2">
+              <div className="h-20 rounded-xl bg-[#0f172a] border border-[#334155] shadow-inner"></div>
+              <p className="text-[10px] font-bold text-center opacity-60">SURFACE (#0f172a)</p>
+            </div>
+            <div className="space-y-2">
+              <div className="h-20 rounded-xl bg-[#1e293b] border border-[#334155] shadow-inner"></div>
+              <p className="text-[10px] font-bold text-center opacity-60">MUTED (#1e293b)</p>
+            </div>
+            <div className="space-y-2">
+              <div className="h-20 rounded-xl bg-[#334155] border border-white/10 shadow-inner"></div>
+              <p className="text-[10px] font-bold text-center opacity-60">BORDER (#334155)</p>
+            </div>
+          </div>
+        </section>
+
+        {/* Section 2: UI Showcase */}
+        <div className="grid lg:grid-cols-3 gap-8">
+          
+          {/* Dashboard Component */}
+          <div className="lg:col-span-2 space-y-6">
+            <div className="bg-[#0f172a] rounded-2xl border border-[#334155] p-8 relative overflow-hidden">
+              <div className="absolute top-0 right-0 p-4 opacity-10">
+                <Globe size={120} />
+              </div>
+              
+              <div className="relative z-10">
+                <div className="flex items-center gap-2 text-[#2dd4bf] mb-2">
+                  <Satellite size={16} />
+                  <span className="text-[10px] font-black uppercase tracking-widest">Active Connection</span>
+                </div>
+                <h3 className="text-3xl font-black mb-6">Space Exploration <br/><span className="text-[#0d9488]">Module 01</span></h3>
+                
+                <div className="grid md:grid-cols-2 gap-6 mb-8">
+                  <div className="bg-[#1e293b] p-5 rounded-xl border border-[#334155]">
+                    <div className="flex justify-between items-center mb-4">
+                      <Atom className="text-[#2dd4bf]" size={20} />
+                      <span className="text-xs font-bold text-[#2dd4bf]">85%</span>
+                    </div>
+                    <p className="text-sm font-bold mb-1">Quantum Logic</p>
+                    <div className="w-full bg-[#020617] h-1.5 rounded-full">
+                      <div className="bg-[#0d9488] h-full w-[85%] rounded-full shadow-[0_0_10px_#0d9488]"></div>
+                    </div>
+                  </div>
+                  <div className="bg-[#1e293b] p-5 rounded-xl border border-[#334155]">
+                    <div className="flex justify-between items-center mb-4">
+                      <Cpu className="text-[#2dd4bf]" size={20} />
+                      <span className="text-xs font-bold text-[#2dd4bf]">42%</span>
+                    </div>
+                    <p className="text-sm font-bold mb-1">Hardware Setup</p>
+                    <div className="w-full bg-[#020617] h-1.5 rounded-full">
+                      <div className="bg-[#2dd4bf] h-full w-[42%] rounded-full shadow-[0_0_10px_#2dd4bf]"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap gap-4">
+                  <button className="px-6 py-3 bg-[#0d9488] hover:bg-[#2dd4bf] text-white rounded-lg font-bold text-xs transition-all uppercase tracking-wider flex items-center gap-2">
+                    <Play size={14} fill="white" /> Launch Mission
+                  </button>
+                  <button className="px-6 py-3 border border-[#334155] hover:bg-[#1e293b] text-white rounded-lg font-bold text-xs transition-all uppercase tracking-wider">
+                    Documentation
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* Code Terminal Style */}
+            <div className="bg-[#020617] rounded-xl border border-[#334155] overflow-hidden">
+              <div className="bg-[#0f172a] px-4 py-2 border-b border-[#334155] flex items-center justify-between">
+                <div className="flex gap-1.5">
+                  <div className="w-2.5 h-2.5 rounded-full bg-red-500/50"></div>
+                  <div className="w-2.5 h-2.5 rounded-full bg-yellow-500/50"></div>
+                  <div className="w-2.5 h-2.5 rounded-full bg-green-500/50"></div>
+                </div>
+                <span className="text-[10px] font-mono opacity-40">apollo_script.py</span>
+              </div>
+              <div className="p-6 font-mono text-sm leading-relaxed">
+                <p><span className="text-pink-500">import</span> apollo_engine</p>
+                <p><span className="text-[#2dd4bf]">core</span> = apollo_engine.<span className="text-yellow-400">Core</span>()</p>
+                <br/>
+                <p className="text-gray-500"># Initializing thrust sequence</p>
+                <p><span className="text-[#2dd4bf]">core</span>.<span className="text-yellow-400">ignite</span>(power=<span className="text-orange-400">100</span>)</p>
+                <p><span className="text-pink-500">print</span>(<span className="text-green-400">"Liftoff achieved!"</span>)</p>
+              </div>
+            </div>
+          </div>
+
+          {/* Sidebar / Stats */}
+          <div className="space-y-6">
+            <div className="bg-[#0f172a] rounded-2xl border border-[#334155] p-6">
+              <h4 className="text-xs font-black uppercase tracking-widest opacity-40 mb-6">Commander Stats</h4>
+              <div className="space-y-6">
+                <div className="flex items-center gap-4">
+                  <div className="w-10 h-10 rounded-full bg-[#1e293b] flex items-center justify-center text-[#2dd4bf] border border-[#334155]">
+                    <Trophy size={18} />
+                  </div>
+                  <div>
+                    <p className="text-[10px] font-bold opacity-40 uppercase">Achievements</p>
+                    <p className="text-lg font-black">24 / 50</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-4">
+                  <div className="w-10 h-10 rounded-full bg-[#1e293b] flex items-center justify-center text-[#2dd4bf] border border-[#334155]">
+                    <Star size={18} />
+                  </div>
+                  <div>
+                    <p className="text-[10px] font-bold opacity-40 uppercase">XP Points</p>
+                    <p className="text-lg font-black text-[#2dd4bf]">12,500</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-4">
+                  <div className="w-10 h-10 rounded-full bg-[#1e293b] flex items-center justify-center text-[#2dd4bf] border border-[#334155]">
+                    <Zap size={18} />
+                  </div>
+                  <div>
+                    <p className="text-[10px] font-bold opacity-40 uppercase">Day Streak</p>
+                    <p className="text-lg font-black">15 Days</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-gradient-to-br from-[#0d9488] to-[#0f172a] p-6 rounded-2xl border border-[#334155] text-white">
+              <Sparkles className="mb-4" />
+              <h4 className="font-black text-lg mb-2">Pro Access</h4>
+              <p className="text-xs opacity-80 mb-6">Unlock all galaxy maps and advanced coding modules.</p>
+              <button className="w-full py-3 bg-white text-[#0f172a] rounded-xl font-black text-xs uppercase tracking-tighter">
+                Upgrade Mission
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+      </main>
+
+      <footer className="max-w-6xl mx-auto mt-20 pt-8 border-t border-[#334155] flex flex-col md:flex-row justify-between items-center gap-4 opacity-30 text-[10px] font-bold uppercase tracking-widest pb-10">
+        <div>Apollo Junior Engine v2.0.4</div>
+        <div className="flex gap-4">
+          <span>Privacy</span>
+          <span>Terms</span>
+          <span>System Status</span>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+export default App;

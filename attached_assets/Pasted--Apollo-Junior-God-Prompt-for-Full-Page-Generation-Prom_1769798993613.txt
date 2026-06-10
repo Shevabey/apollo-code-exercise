@@ -1,0 +1,352 @@
+🤖 Apollo Junior - God Prompt for Full Page Generation
+Prompt komprehensif untuk generate semua pages dengan Next.js 15 App Router. Target: Clickable prototype yang bisa di-demo.
+
+📋 Project Context
+Project: Apollo Junior (Code Exercise)
+Framework: Next.js 15 (App Router)
+React: 19
+Styling: TailwindCSS + Radix UI + Framer Motion
+Auth: Zitadel SSO (mock for prototype)
+Language: TypeScript
+Target: Clickable prototype for demo
+📱 Device Strategy
+Priority: Tablet + Desktop, Mobile Responsive Fallback
+
+Priority	Device	Width	Experience
+🥇 1st	Desktop	≥1280px	Full experience, optimal
+🥇 1st	Tablet	768-1279px	Full experience, touch optimized
+🥉 Fallback	Mobile	<768px	Responsive, simplified where needed
+Breakpoint Implementation
+/* TailwindCSS Breakpoints */
+sm: 640px   /* Mobile landscape */
+md: 768px   /* Tablet portrait - PRIMARY START */
+lg: 1024px  /* Tablet landscape / Small laptop */
+xl: 1280px  /* Desktop */
+Per-Role Device Priority
+Role	Primary Device	Fallback
+Student	Tablet (landscape)	Desktop, Mobile
+Educator	Desktop/Laptop	Tablet
+Admin	Desktop	Tablet
+Page-Specific Responsive Behavior
+Page	Mobile (<768px)	Tablet/Desktop
+Landing	Full responsive	Full
+Student Login	Full responsive	Full
+Student Dashboard	Full responsive	Full
+Code Player	Stacked (blocks above canvas)	Side-by-side
+Educator Dashboard	Full responsive	Full
+Creator Studio	Simplified (preview only)	Full editor
+Admin Dashboard	Scrollable tables	Full
+Code Player Mobile Layout
+┌─────────────────────────┐
+│  Challenge Header       │
+├─────────────────────────┤
+│                         │
+│  Behavior Canvas        │
+│  (Maze/Pixel/etc)       │
+│                         │
+├─────────────────────────┤
+│  Block Palette          │
+│  (Horizontal scroll)    │
+├─────────────────────────┤
+│  Workspace              │
+│  (Stacked blocks)       │
+├─────────────────────────┤
+│  [Run] [Step] [Reset]   │
+└─────────────────────────┘
+📁 Complete Route Structure
+src/app/
+├── layout.tsx                    # Root layout
+├── page.tsx                      # Landing Page
+├── globals.css                   # Design system
+│
+├── (public)/
+│   ├── demo/
+│   │   └── page.tsx             # Mini Demo (tanpa login)
+│   └── guide/
+│       └── page.tsx             # Block Guide [Later]
+│
+├── (auth)/
+│   ├── login/
+│   │   └── page.tsx             # Login Selection
+│   ├── student/
+│   │   └── page.tsx             # Student Adaptive Login
+│   └── callback/
+│       └── page.tsx             # SSO Callback [Mock]
+│
+├── (student)/
+│   ├── layout.tsx               # Student Layout
+│   ├── dashboard/
+│   │   └── page.tsx             # Student Dashboard
+│   ├── classroom/
+│   │   └── [id]/
+│   │       └── page.tsx         # Classroom Detail
+│   ├── section/
+│   │   └── [id]/
+│   │       └── page.tsx         # Section Challenges
+│   ├── play/
+│   │   └── [id]/
+│   │       └── page.tsx         # Code Player
+│   └── progress/
+│       └── page.tsx             # My Progress
+│
+├── (educator)/
+│   ├── layout.tsx               # Educator Layout
+│   ├── dashboard/
+│   │   └── page.tsx             # Educator Dashboard
+│   ├── classroom/
+│   │   ├── page.tsx             # Classroom List
+│   │   ├── new/
+│   │   │   └── page.tsx         # Create Classroom Wizard
+│   │   └── [id]/
+│   │       ├── page.tsx         # Classroom Detail
+│   │       ├── roster/
+│   │       │   └── page.tsx     # Manage Roster
+│   │       └── analytics/
+│   │           └── page.tsx     # Student Analytics
+│   ├── sections/
+│   │   ├── page.tsx             # Browse Sections (Official/Personal)
+│   │   └── [id]/
+│   │       └── page.tsx         # Section Preview
+│   └── studio/
+│       ├── page.tsx             # Item Library
+│       ├── new/
+│       │   └── page.tsx         # Create Challenge Item
+│       └── [id]/
+│           └── page.tsx         # Edit Challenge Item
+│
+└── (admin)/
+    ├── layout.tsx               # Admin Layout
+    └── dashboard/
+        └── page.tsx             # Admin Dashboard
+🎨 Design System (globals.css)
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@layer base {
+  :root {
+    /* Primary - Soft Emerald */
+    --primary: 158 64% 52%;
+    --primary-foreground: 0 0% 100%;
+    
+    /* Secondary */
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 220 20% 25%;
+    
+    /* Semantic */
+    --success: 152 60% 50%;
+    --warning: 40 85% 55%;
+    --destructive: 0 70% 60%;
+    
+    /* Child-specific */
+    --star: 45 90% 55%;
+    --level: 270 50% 60%;
+    --streak: 25 85% 55%;
+    
+    /* Surfaces */
+    --background: 0 0% 99%;
+    --foreground: 220 20% 20%;
+    --card: 0 0% 100%;
+    --muted: 220 14% 96%;
+    --border: 220 13% 91%;
+    
+    --radius: 1rem;
+  }
+  
+  body {
+    font-family: 'Inter', sans-serif;
+  }
+}
+📄 Page-by-Page Breakdown
+1. Landing Page (/)
+// Components needed:
+- Hero section dengan tagline
+- Feature cards (4 behaviors)
+- Login buttons (Student | Educator)
+- Link to Mini Demo
+// Navigation:
+- "Masuk Siswa" → /auth/student
+- "Masuk Guru" → /auth/login
+- "Coba Demo" → /demo
+2. Mini Demo (/demo)
+// Components:
+- Embedded Code Player (read-only mode)
+- Sample Maze challenge
+- No progress saving
+- "Masuk untuk Simpan" CTA
+// Navigation:
+- Back → /
+- "Masuk" → /auth/login
+3. Login Selection (/auth/login)
+// Components:
+- Card: "Siswa" → /auth/student
+- Card: "Guru / Admin" → SSO redirect (mock)
+- Back link → /
+4. Student Adaptive Login (/auth/student)
+// Components:
+- Step 1: Pilih Jenjang (SD 1-2, SD 3-6, SMP)
+- Step 2 (SD 1-2): Avatar grid → Pass-images
+- Step 2 (SD 3-6): Classroom code → Name picker → PIN
+- Step 2 (SMP): Username/Password form
+// Mock: Any input → redirect to /student/dashboard
+5. Student Dashboard (/student/dashboard)
+// Components:
+- Profile card (avatar, name, level badge)
+- Progress stats: XP bar, Stars count, Streak fire
+- Classroom list (cards)
+// Navigation:
+- Click classroom → /student/classroom/[id]
+- Click progress → /student/progress
+6. Classroom Detail - Student (/student/classroom/[id])
+// Components:
+- Classroom header (name, teacher)
+- Section cards dengan progress bar (0-100%)
+// Navigation:
+- Click section → /student/section/[id]
+- Back → /student/dashboard
+7. Section Challenges (/student/section/[id])
+// Components:
+- Section title
+- Challenge cards (Paket 1, 2, 3...)
+- Per challenge: 5 dots (completed/locked)
+// Navigation:
+- Click challenge → /student/play/[itemId]
+- Back → /student/classroom/[id]
+8. Code Player (/student/play/[id])
+// Components:
+- Header: Challenge name, XP reward
+- Split view (resizable):
+  - Left: Block palette + Workspace
+  - Right: Behavior canvas (Maze/Pixel/Music/Pose)
+- Controls: Run, Step, Reset, Hint
+- Success modal dengan stars
+// Navigation:
+- Complete → back to section
+- Back button → /student/section/[id]
+9. Educator Dashboard (/educator/dashboard)
+// Components:
+- Tabs: Official | Personal | Pinned
+- Section cards dengan actions:
+  - Preview
+  - Pin/Unpin
+  - Assign to Class
+- Quick stats sidebar
+// Navigation:
+- Click section → /educator/sections/[id]
+- "Kelola Kelas" → /educator/classroom
+- "Creator Studio" → /educator/studio
+10. Section Preview (/educator/sections/[id])
+// Components:
+- Section info (title, difficulty, challenges count)
+- Play Demo button (embedded player)
+- Action buttons:
+  - 📌 Pin/Unpin
+  - 📋 Duplicate as Personal
+  - ➕ Assign to Classroom (modal picker)
+// Navigation:
+- "Assign" → opens modal → select classrooms
+- Back → /educator/dashboard
+11. Classroom List (/educator/classroom)
+// Components:
+- Classroom cards (name, student count, sections count)
+- "Buat Kelas Baru" button
+// Navigation:
+- Click card → /educator/classroom/[id]
+- "Baru" → /educator/classroom/new
+12. Create Classroom Wizard (/educator/classroom/new)
+// Components:
+- Step 1: Nama kelas, Jenjang
+- Step 2: Pilih Section (dari library)
+- Step 3: Login strategy (gambar/PIN/SSO)
+- Step 4: Review & Create
+// Navigation:
+- Complete → /educator/classroom/[newId]
+- Cancel → /educator/classroom
+13. Classroom Detail - Educator (/educator/classroom/[id])
+// Components:
+- Header (class name, code, student count)
+- Tabs: Sections | Roster | Analytics
+- Section tab: assigned sections list
+- Roster tab: student list
+- Analytics tab: progress matrix
+// Navigation:
+- "Manage Roster" → /educator/classroom/[id]/roster
+- "Analytics" → /educator/classroom/[id]/analytics
+14. Creator Studio (/educator/studio)
+// Components:
+- Item library grid
+- Filter by behavior (Maze/Pixel/Music/Pose)
+- "Buat Item Baru" button
+- Per item: Edit, Duplicate, Delete
+// Navigation:
+- "Baru" → /educator/studio/new
+- Click item → /educator/studio/[id]
+15. Create/Edit Challenge Item (/educator/studio/[id])
+// Components:
+- Behavior selector (tabs)
+- Canvas editor (grid for Maze, pixel grid for Pixel, etc)
+- Block selector (available blocks)
+- View mode toggle (Block/Dual/Code)
+- Preview panel
+- Save button
+// Navigation:
+- Save → back to /educator/studio
+- Cancel → /educator/studio
+16. Admin Dashboard (/admin/dashboard)
+// Components:
+- Stats cards (teachers, classes, students)
+- Teacher list table
+- Class overview
+// Navigation:
+- Simple overview, minimal navigation for MVP
+🔗 Navigation Map (Clickable Demo)
+Landing (/)
+├── Demo (/demo) ──────────────────────────────────┐
+├── Auth Login (/auth/login)                        │
+│   ├── Student Login (/auth/student)               │
+│   │   └── Student Dashboard (/student/dashboard)  │
+│   │       ├── Progress (/student/progress)        │
+│   │       └── Classroom (/student/classroom/[id]) │
+│   │           └── Section (/student/section/[id]) │
+│   │               └── Play (/student/play/[id]) ◄─┘
+│   │
+│   └── Educator (SSO mock)
+│       └── Educator Dashboard (/educator/dashboard)
+│           ├── Sections (/educator/sections/[id])
+│           ├── Classroom (/educator/classroom)
+│           │   ├── New (/educator/classroom/new)
+│           │   └── Detail (/educator/classroom/[id])
+│           └── Studio (/educator/studio)
+│               └── Editor (/educator/studio/[id])
+│
+└── Admin (SSO mock)
+    └── Admin Dashboard (/admin/dashboard)
+📦 Mock Data Structure
+// src/data/mock.ts
+export const MOCK_USER = {
+  student: { id: '1', name: 'Andi', level: 5, xp: 2450, stars: 45, streak: 7 },
+  educator: { id: '2', name: 'Bu Sari', email: 'sari@school.id' },
+  admin: { id: '3', name: 'Admin SD', school: 'SD Muhammadiyah' }
+};
+export const MOCK_CLASSROOMS = [
+  { id: '1', name: 'Kelas 3A', studentCount: 28, sections: ['1', '2'] },
+  { id: '2', name: 'Kelas 4B', studentCount: 25, sections: ['1'] }
+];
+export const MOCK_SECTIONS = [
+  { id: '1', title: 'Maze Dasar', type: 'official', challenges: 4 },
+  { id: '2', title: 'Pixel Art Fun', type: 'official', challenges: 3 },
+  { id: '3', title: 'Custom Maze', type: 'personal', challenges: 2 }
+];
+export const MOCK_CHALLENGES = [
+  { id: '1', sectionId: '1', name: 'Paket 1', items: 5, completed: 3 },
+  { id: '2', sectionId: '1', name: 'Paket 2', items: 5, completed: 0 }
+];
+🚀 Generation Guidelines
+Start with layouts - Create shared layouts first (student, educator, admin)
+Use Link components - All navigation must be clickable <Link>
+Mock all data - Import from mock.ts, no API calls
+Add breadcrumbs - Every page has back navigation
+Implement all routes - Even empty pages should exist
+Use shadcn/ui - Button, Card, Tabs, Dialog, etc.
+Add transitions - Framer Motion for page transitions
+Mobile-first - Design for tablet, scale up for desktop
